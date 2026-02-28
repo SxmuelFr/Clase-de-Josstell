@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>App del Clima</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="ejercicio2_style.css"/>
+</head>
+<body>
+<div class="contenedor">
+
+  <h1>⛅ WeatherNow</h1>
+  <p class="subtitulo">Clima en tiempo real de cualquier ciudad</p>
+
+  <!-- ADVERTENCIA SOBRE LA API KEY -->
+  <div class="aviso-key">
+    <strong>⚠️ Antes de empezar — API Key de OpenWeatherMap</strong>
+    <ol>
+      <li>Ve a <a href="https://openweathermap.org/api" target="_blank">openweathermap.org/api</a> y crea una cuenta gratuita</li>
+      <li>En tu cuenta, ve a <strong>API Keys</strong> y copia tu key</li>
+      <li>
+        <strong style="color:#f8a">⏳ IMPORTANTE:</strong> Las keys nuevas tardan entre
+        <strong>2 y 10 horas en activarse</strong>. Si acabas de crearla, espera y vuelve a intentarlo.
+        Eso explica el error "invalid API key".
+      </li>
+    </ol>
+    <div class="key-fila">
+      <input type="text" id="apiKeyInput" placeholder="Pega aquí tu API Key..."/>
+      <button onclick="guardarKey()">✓ Guardar</button>
+    </div>
+    <!-- Indicador de si la key ya fue guardada -->
+    <div id="keyEstado"></div>
+  </div>
+
+  <!-- Ciudades de acceso rápido -->
+  <div class="ciudades-rapidas">
+    <span class="chip" onclick="buscarRapido('Bogotá,CO')">🇨🇴 Bogotá</span>
+    <span class="chip" onclick="buscarRapido('Medellín,CO')">🇨🇴 Medellín</span>
+    <span class="chip" onclick="buscarRapido('Cali,CO')">🇨🇴 Cali</span>
+    <span class="chip" onclick="buscarRapido('New York,US')">🇺🇸 New York</span>
+    <span class="chip" onclick="buscarRapido('Tokyo,JP')">🇯🇵 Tokyo</span>
+    <span class="chip" onclick="buscarRapido('London,GB')">🇬🇧 London</span>
+  </div>
+
+  <!-- Campo de búsqueda -->
+  <div class="busqueda">
+    <input
+      type="text"
+      id="ciudadInput"
+      placeholder="Escribe una ciudad... (ej: Lima, Madrid, Paris)"
+      onkeydown="if(event.key==='Enter') buscarClima()"
+    />
+    <button id="btnBuscar" onclick="buscarClima()">🔍 Buscar</button>
+  </div>
+
+  <!-- Mensajes de estado -->
+  <div id="errorMsg" class="error"></div>
+  <div id="loadingMsg" class="cargando">
+    <span class="spinner"></span> Consultando la API...
+  </div>
+
+  <!-- Tarjeta de resultado del clima -->
+  <div class="tarjeta-clima" id="tarjetaClima">
+
+    <div class="clima-ciudad" id="wCiudad"></div>
+    <div class="clima-pais" id="wPais"></div>
+
+    <div class="clima-principal">
+      <div class="clima-icono" id="wIcono">🌤</div>
+      <div>
+        <div class="clima-temp">
+          <span id="wTemp"></span>
+          <span class="unidad">°C</span>
+        </div>
+        <div class="clima-desc" id="wDesc"></div>
+      </div>
+    </div>
+
+    <div class="detalles">
+      <div class="detalle">
+        <div class="detalle-label">💧 Humedad</div>
+        <div class="detalle-valor" id="wHumedad"></div>
+        <div class="detalle-unidad">%</div>
+      </div>
+      <div class="detalle">
+        <div class="detalle-label">💨 Viento</div>
+        <div class="detalle-valor" id="wViento"></div>
+        <div class="detalle-unidad">km/h</div>
+      </div>
+      <div class="detalle">
+        <div class="detalle-label">👁 Visibilidad</div>
+        <div class="detalle-valor" id="wVis"></div>
+        <div class="detalle-unidad">km</div>
+      </div>
+      <div class="detalle">
+        <div class="detalle-label">🌡 Presión</div>
+        <div class="detalle-valor" id="wPresion"></div>
+        <div class="detalle-unidad">hPa</div>
+      </div>
+    </div>
+
+    <div class="sensacion">
+      Sensación térmica: <strong id="wSensacion"></strong>
+      &nbsp;|&nbsp; Mín: <strong id="wMin"></strong>
+      &nbsp;|&nbsp; Máx: <strong id="wMax"></strong>
+    </div>
+
+  </div>
+
+  <footer>
+    API: <a href="https://openweathermap.org" target="_blank">openweathermap.org</a>
+    · Taller de Consumo de APIs JS
+  </footer>
+</div>
+
+<script src="ejercicio2_app.js"></script>
+</body>
+</html>

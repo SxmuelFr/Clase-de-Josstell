@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería de Fotos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="ejercicio1_style.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>📸 Galería de Fotos</h1>
+    <p>Usando la API de <strong>JSONPlaceholder</strong> — 5000 fotos disponibles</p>
+
+    <div class="controles">
+      <input
+        type="number"
+        id="inputCantidad"
+        placeholder="Cantidad (10-100)"
+        min="10" max="100" value="20"
+      />
+      <button id="btnCargar" onclick="cargarFotos()">Cargar Fotos</button>
+    </div>
+  </header>
+
+  <!-- Mensaje de estado: cargando, error, etc. -->
+  <div id="status">
+    <div class="spinner"></div>
+    <p>Cargando galería...</p>
+  </div>
+
+  <!-- Aquí se insertan las tarjetas de fotos -->
+  <div class="galeria" id="galeria"></div>
+
+  <!-- Botones de página anterior / siguiente -->
+  <div class="paginacion" id="paginacion"></div>
+
+  <footer>
+    API: <a href="https://jsonplaceholder.typicode.com/photos" target="_blank">jsonplaceholder.typicode.com/photos</a>
+    · Taller de Consumo de APIs JS
+  </footer>
+
+  <script src="ejercicio1_app.js"></script>
+</body>
+</html>

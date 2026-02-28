@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PokéDex JS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Exo+2:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="ejercicio3_style.css"/>
+</head>
+<body>
+
+  <!-- ENCABEZADO CON FORMA DIAGONAL -->
+  <header>
+    <h1>⚡ PokéDex JS</h1>
+    <p>Busca cualquier Pokémon y ve toda su información</p>
+  </header>
+
+  <main>
+
+    <!-- BUSCADOR + SUGERENCIAS RÁPIDAS -->
+    <div class="buscador-wrap">
+      <div class="buscador-fila">
+        <input
+          type="text"
+          id="pokeName"
+          placeholder="Nombre o número (ej: pikachu, 25, charizard...)"
+          onkeydown="if(event.key==='Enter') buscarPokemon()"
+        />
+        <button id="btnBuscar" onclick="buscarPokemon()">Buscar</button>
+      </div>
+      <div class="sugerencias">
+        <span style="color:var(--gris);font-size:0.78rem;">Prueba con:</span>
+        <span class="chip" onclick="buscarRapido('pikachu')">pikachu</span>
+        <span class="chip" onclick="buscarRapido('charizard')">charizard</span>
+        <span class="chip" onclick="buscarRapido('mewtwo')">mewtwo</span>
+        <span class="chip" onclick="buscarRapido('bulbasaur')">bulbasaur</span>
+        <span class="chip" onclick="buscarRapido('gengar')">gengar</span>
+        <span class="chip" onclick="buscarRapido('eevee')">eevee</span>
+        <span class="chip" onclick="buscarRapido('snorlax')">snorlax</span>
+      </div>
+    </div>
+
+    <!-- MENSAJES DE ESTADO -->
+    <div id="errorMsg" class="error"></div>
+    <div id="loadingMsg" class="cargando">
+      <span class="pokeball-spin">🔴</span>
+      <p>Buscando en la Pokédex...</p>
+    </div>
+
+    <!-- Aquí se inserta la tarjeta del pokémon -->
+    <div id="pokeCard"></div>
+
+  </main>
+
+  <footer>
+    API: <a href="https://pokeapi.co" target="_blank">pokeapi.co</a>
+    · Taller de Consumo de APIs JS
+  </footer>
+
+  <script src="ejercicio3_app.js"></script>
+</body>
+</html>

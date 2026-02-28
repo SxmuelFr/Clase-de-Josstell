@@ -1,0 +1,407 @@
+/* ============================
+   VARIABLES GLOBALES
+   ============================ */
+:root {
+  --fondo: #1a1a2e;
+  --superficie: #16213e;
+  --tarjeta-bg: #0f3460;
+  --rojo: #e94560;
+  --amarillo: #f0c840;
+  --texto: #eaeaf4;
+  --gris: rgba(234, 234, 244, 0.5);
+}
+
+/* Colores de tipo pokémon */
+.type-fire     { background: #f08030; }
+.type-water    { background: #6890f0; }
+.type-grass    { background: #78c850; }
+.type-electric { background: #f8d030; color: #333; }
+.type-ice      { background: #98d8d8; color: #333; }
+.type-fighting { background: #c03028; }
+.type-poison   { background: #a040a0; }
+.type-ground   { background: #e0c068; color: #333; }
+.type-flying   { background: #a890f0; }
+.type-psychic  { background: #f85888; }
+.type-bug      { background: #a8b820; }
+.type-rock     { background: #b8a038; }
+.type-ghost    { background: #705898; }
+.type-dragon   { background: #7038f8; }
+.type-dark     { background: #705848; }
+.type-steel    { background: #b8b8d0; color: #333; }
+.type-fairy    { background: #ee99ac; color: #333; }
+.type-normal   { background: #a8a878; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Exo 2', sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(233, 69, 96, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(104, 144, 240, 0.08) 0%, transparent 50%);
+}
+
+/* ENCABEZADO CON CORTE DIAGONAL */
+header {
+  background: linear-gradient(135deg, var(--rojo), #c0303e);
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+}
+
+header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  color: white;
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.4);
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* BUSCADOR */
+.buscador-wrap {
+  background: var(--superficie);
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2.5rem;
+  margin-top: -1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.buscador-fila {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.buscador-fila input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  color: var(--texto);
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.buscador-fila input::placeholder { color: var(--gris); }
+.buscador-fila input:focus { outline: none; border-color: var(--rojo); }
+
+/* Botón buscar */
+button {
+  background: var(--rojo);
+  color: white;
+  border: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+button:hover { opacity: 0.88; transform: translateY(-1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Chips de sugerencias rápidas */
+.sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  background: var(--rojo);
+  border-color: var(--rojo);
+}
+
+/* MENSAJES DE ESTADO */
+.error {
+  background: rgba(233, 69, 96, 0.15);
+  border: 1px solid rgba(233, 69, 96, 0.4);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  color: #f07080;
+  display: none;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.cargando {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+  color: var(--gris);
+}
+
+.pokeball-spin {
+  font-size: 2.5rem;
+  display: block;
+  animation: girar 0.8s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ============================
+   TARJETA DEL POKÉMON
+   ============================ */
+.poke-tarjeta {
+  background: var(--superficie);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  animation: popIn 0.4s cubic-bezier(0.17, 0.67, 0.5, 1.3) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Parte superior: imagen + datos básicos */
+.poke-cabeza {
+  padding: 2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Contenedor circular para la imagen */
+.poke-img-wrap {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  width: 180px;
+  height: 180px;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.poke-img-wrap img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.4));
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.poke-info { flex: 1; min-width: 200px; }
+
+.poke-numero {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  color: var(--gris);
+  margin-bottom: 0.5rem;
+}
+
+.poke-nombre {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Badges de tipo (Fuego, Agua, etc.) */
+.tipos {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.tipo-badge {
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Altura, peso y experiencia */
+.medidas {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.medida-label {
+  font-size: 0.7rem;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.medida-valor {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Descripción de la especie */
+.descripcion-texto {
+  font-size: 0.85rem;
+  color: var(--gris);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* ============================
+   SECCIONES INFERIORES
+   ============================ */
+.poke-cuerpo {
+  padding: 0 2rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.seccion {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+
+.seccion-titulo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--rojo);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+/* Barras de estadísticas */
+.stat-fila { margin-bottom: 0.7rem; }
+
+.stat-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+
+.stat-nombre { color: var(--gris); text-transform: capitalize; }
+.stat-valor  { font-weight: 700; }
+
+.stat-barra {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stat-relleno {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s ease;
+}
+
+/* Lista de habilidades */
+.habilidades-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.habilidad-item {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  text-transform: capitalize;
+}
+
+.etiqueta-oculta {
+  font-size: 0.65rem;
+  background: rgba(233, 69, 96, 0.25);
+  color: var(--rojo);
+  padding: 0.15rem 0.5rem;
+  border-radius: 8px;
+}
+
+/* Tags de movimientos */
+.movimientos-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.move-tag {
+  background: rgba(104, 144, 240, 0.18);
+  border: 1px solid rgba(104, 144, 240, 0.3);
+  border-radius: 8px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  color: #a0b8f8;
+}
+
+/* Galería de sprites alternativos */
+.sprites-fila {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sprite-box { text-align: center; }
+.sprite-box img { width: 70px; height: 70px; object-fit: contain; }
+.sprite-box span { display: block; font-size: 0.65rem; color: var(--gris); margin-top: 0.2rem; }
+
+/* PIE DE PÁGINA */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+}
+
+footer a { color: var(--rojo); opacity: 0.6; text-decoration: none; }

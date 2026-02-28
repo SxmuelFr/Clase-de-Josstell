@@ -1,0 +1,346 @@
+/* ============================
+   VARIABLES GLOBALES
+   ============================ */
+:root {
+  --fondo: #1a2a4a;
+  --fondo2: #0f1c35;
+  --azul: #60c8f0;
+  --naranja: #f07850;
+  --texto: #e8f4ff;
+  --gris: rgba(232, 244, 255, 0.55);
+  --tarjeta: rgba(255, 255, 255, 0.08);
+  --borde: rgba(255, 255, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(160deg, var(--fondo) 0%, var(--fondo2) 100%);
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.5rem;
+}
+
+/* Estrellas decorativas en el fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(255,255,255,0.5) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* CONTENEDOR CENTRAL */
+.contenedor {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* TÍTULO */
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  letter-spacing: 3px;
+  text-align: center;
+  background: linear-gradient(90deg, var(--azul), #a0e8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.3rem;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--gris);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+/* CAJA DE ADVERTENCIA PARA LA API KEY */
+.aviso-key {
+  background: rgba(255, 120, 0, 0.1);
+  border: 1px solid rgba(255, 120, 0, 0.3);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
+}
+
+.aviso-key strong {
+  color: var(--naranja);
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.aviso-key ol {
+  padding-left: 1.2rem;
+  line-height: 2;
+  color: var(--gris);
+}
+
+.aviso-key a {
+  color: var(--azul);
+}
+
+/* Fila de input + botón para la key */
+.key-fila {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.key-fila input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--texto);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.key-fila input:focus {
+  outline: none;
+  border-color: var(--azul);
+}
+
+/* Botones */
+button {
+  background: var(--naranja);
+  color: white;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: opacity 0.2s;
+}
+
+button:hover { opacity: 0.85; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Texto de confirmación de key guardada */
+#keyEstado {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* BOTONES DE CIUDADES RÁPIDAS */
+.ciudades-rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.chip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip:hover {
+  background: rgba(96,200,240,0.15);
+  border-color: var(--azul);
+}
+
+/* BUSCADOR */
+.busqueda {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.busqueda input {
+  flex: 1;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  padding: 0.85rem 1.3rem;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s;
+}
+
+.busqueda input::placeholder { color: var(--gris); }
+.busqueda input:focus { outline: none; border-color: var(--azul); }
+
+#btnBuscar {
+  background: linear-gradient(135deg, var(--azul), #38a8e8);
+  color: #0a1a2e;
+  padding: 0.85rem 1.5rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* MENSAJES */
+.error {
+  background: rgba(255, 80, 80, 0.15);
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  color: #ff9090;
+  display: none;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.cargando {
+  text-align: center;
+  color: var(--gris);
+  display: none;
+  padding: 1rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(96, 200, 240, 0.3);
+  border-top-color: var(--azul);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* TARJETA DE CLIMA */
+.tarjeta-clima {
+  background: var(--tarjeta);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 2rem;
+  display: none;
+  animation: aparecer 0.4s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.clima-ciudad {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.clima-pais {
+  color: var(--gris);
+  font-size: 0.88rem;
+}
+
+.clima-principal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.clima-icono { font-size: 4.5rem; line-height: 1; }
+
+.clima-temp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--azul);
+}
+
+.unidad {
+  font-size: 2rem;
+  color: var(--gris);
+}
+
+.clima-desc {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #b0d8f0;
+}
+
+/* GRID DE DETALLES */
+.detalles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.detalle {
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.detalle-label {
+  font-size: 0.75rem;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.detalle-valor {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.detalle-unidad {
+  font-size: 0.8rem;
+  color: var(--gris);
+}
+
+/* SENSACIÓN TÉRMICA */
+.sensacion {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: rgba(96, 200, 240, 0.08);
+  border-radius: 12px;
+  border: 1px solid rgba(96, 200, 240, 0.2);
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.sensacion strong { color: var(--texto); }
+
+/* PIE DE PÁGINA */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: rgba(255,255,255,0.2);
+  font-size: 0.78rem;
+}
+
+footer a { color: var(--azul); opacity: 0.6; text-decoration: none; }
